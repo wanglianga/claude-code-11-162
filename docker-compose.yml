@@ -1,0 +1,26 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hongji-travel-expense:1.0.0
+    container_name: hongji-travel-app
+    ports:
+      - "8000:8000"
+    environment:
+      # SQLite 数据库文件落在持久化卷中；首次启动自动建表并播种演示数据
+      APP_DB_PATH: /data/app.db
+      # 如需在容器内覆盖前端产物目录：
+      # FRONTEND_DIST: /app/static
+    volumes:
+      - hj-travel-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 25s
+
+volumes:
+  hj-travel-data:

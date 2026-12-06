@@ -1,0 +1,13 @@
+**/node_modules/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+frontend/dist/
+backend/static/
+backend/data/
+.git/
+.gitignore
+*.log
+/tmp/
+.DS_Store
+.claude/
